@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM alpine:3.24 AS mtg
+FROM alpine:3.25 AS mtg
 ARG TARGETARCH
 ARG MTG_VERSION=2.2.8
 RUN apk add --no-cache curl \
@@ -7,7 +7,7 @@ RUN apk add --no-cache curl \
   | tar -xz -C /tmp \
   && mv /tmp/mtg-*/mtg /usr/local/bin/mtg
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache nodejs squid apache2-utils dante-server iproute2
 COPY --from=mtg /usr/local/bin/mtg /usr/local/bin/mtg
 WORKDIR /app
